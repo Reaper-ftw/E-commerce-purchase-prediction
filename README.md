@@ -2,6 +2,27 @@
 
 A machine learning project that predicts whether an online shopping session will end in a purchase (`Revenue`), using a Decision Tree classifier trained on session behavior data (page views, durations, bounce/exit rates, etc.).
 
+## Live app
+
+[Open the purchase prediction app](https://nwzvfmyafx3k5bkpgycbcb.streamlit.app/)
+
+Enter nine session metrics, or load either held-out example, then select **Predict purchase**. The app also shows held-out evaluation metrics, feature importance, and the top levels of the decision tree.
+
+### Run the app locally
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The included `purchase_model.joblib` is trained from the public UCI Online Shoppers Purchasing Intention dataset using the notebook\'s nine features and `DecisionTreeClassifier(max_depth=5, random_state=42)`. The deployment training script correctly assigns the train/test split, uses stratification, and trains on 8,631 sessions with 3,699 held out. Held-out F1 is 0.579 and accuracy is 0.889. The original notebook is retained for reference.
+
+To reproduce the deployed model, run `python train_model.py`. It downloads the public dataset from UCI. The original locally named CSV is absent from this repository. The public dataset matches the notebook\'s 12,330 rows, feature schema, and displayed examples.
+
+Model scores are purchase shares in the matching decision tree leaf. PageValues is a historical analytics feature that must be available when scoring. This is an educational classification demo.
+
+Dataset attribution — Sakar, C. & Kastro, Y. (2018). *Online Shoppers Purchasing Intention Dataset*. UCI Machine Learning Repository. [DOI 10.24432/C5F88Q](https://doi.org/10.24432/C5F88Q). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Project structure
 
 ```
@@ -10,6 +31,9 @@ E-Commerce-Purchase-Prediction/
 │   └── E_Commerce_Project.ipynb   # Main analysis & model notebook
 ├── data/
 │   └── README.md                  # Instructions for adding the dataset
+├── app.py                       # Streamlit entry point
+├── train_model.py               # Reproducible deployment training
+├── purchase_model.joblib        # Trained tree, metrics and demo examples
 ├── requirements.txt
 ├── .gitignore
 └── README.md
